@@ -1,0 +1,40 @@
+<section class="page-intro">
+    <p class="eyebrow">About the project</p>
+    <h1>Built to connect<br>every side of cinema.</h1>
+    <p>CineReviews is a full-stack university project developed for the third-year Web Technologies course at the University of Turin.</p>
+</section>
+
+<section class="about-story">
+    <div class="about-story__lead">
+        <p class="eyebrow">The brief</p>
+        <h2>One interface.<br>Two backends.<br>Two data models.</h2>
+    </div>
+    <div class="about-story__copy">
+        <p>The platform brings films, people, reviews, awards, releases and editorial content into one browsing experience. Its star-shaped architecture uses an Express frontend gateway to coordinate two specialised backend services.</p>
+        <p>Spring Boot and PostgreSQL manage structured, relatively stable film metadata. Express and MongoDB manage reviews and Oscar records whose nested shape benefits from a document model.</p>
+    </div>
+</section>
+
+<section class="architecture" aria-labelledby="architecture-title">
+    <div class="section-heading">
+        <div><p class="eyebrow">System design</p><h2 id="architecture-title">The star architecture.</h2></div>
+        <p class="section-intro">Each service has a focused responsibility and communicates through documented HTTP APIs.</p>
+    </div>
+    <div class="architecture__diagram">
+        <div class="architecture__node architecture__node--gateway"><span>Frontend gateway</span><strong>Express + Handlebars</strong><small>Port 3000</small></div>
+        <div class="architecture__branch">
+            <div class="architecture__node"><span>SQL broker</span><strong>Spring Boot</strong><small>Port 8080</small></div>
+            <div class="architecture__node"><span>Relational data</span><strong>PostgreSQL</strong><small>Films · people · metadata</small></div>
+        </div>
+        <div class="architecture__branch">
+            <div class="architecture__node"><span>NoSQL broker</span><strong>Express</strong><small>Port 3001</small></div>
+            <div class="architecture__node"><span>Document data</span><strong>MongoDB</strong><small>Reviews · Oscars</small></div>
+        </div>
+    </div>
+</section>
+
+<section class="project-team">
+    <p class="eyebrow">Author</p>
+    <h2>Created and maintained<br>by Federico Santorsola.</h2>
+    <p>This repository presents the project as a reproducible, portfolio-ready record of the work completed for the Web Technologies course.</p>
+</section>

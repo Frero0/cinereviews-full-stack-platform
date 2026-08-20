@@ -1,0 +1,39 @@
+{{#if pages}}
+<nav aria-label="Page navigation example">
+    <ul class="pagination">
+        {{#when current_page "noteq" 0}}
+            <li class="page-item" onclick="callNextPage({currentPage: {{current_page}})">
+                <a class="page-link" href="/{{path}}?page={{sub current_page 1}}&size={{page_size}}"
+                aria-label="Previous">
+                <span aria-hidden="true">&laquo;</span>
+                <span class="visually-hidden">Previous</span>
+                </a>
+            </li>
+        {{/when}}
+        {{#when current_page "noteq" 0}}
+            <li class="page-item"><a class="page-link" href="/{{path}}?{{query_params}}&page=0&size={{page_size}}">1</a></li>
+            {{#when current_page "noteq" 1}}
+                <li class="page-item"><a class="page-link" href="/{{path}}?{{query_params}}&page={{sub current_page 1}}
+                    &size={{page_size}}">{{current_page}}</a></li>
+            {{/when}}
+        {{/when}}
+        <li class="page-item active" aria-current="page"><span class="page-link">{{add current_page 1}}</span></li>
+
+        {{#when current_page "noteq" pages_amount}}
+            <li class="page-item"><a class="page-link" href="/{{path}}?{{query_params}}&page={{add current_page 1}}&size={{page_size}}
+                ">{{add current_page 2}}</a></li>
+            <li class="page-item"><a class="page-link " href="/{{path}}?{{query_params}}&page={{pages_amount}}&size={{page_size}}
+                ">{{add pages_amount 1}}</a></li>
+        {{/when}}
+        {{#when current_page "noteq" pages_amount}}
+            <li class="page-item" onclick="callPrevPage({currentPage: {{current_page}})">
+                <a class="page-link" href="/{{path}}?{{query_params}}&page={{add current_page 1}}&size={{page_size}}"
+                aria-label="Next">
+                <span class="visually-hidden">Next</span>
+                <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+        {{/when}}
+    </ul>
+</nav>
+{{/if}}

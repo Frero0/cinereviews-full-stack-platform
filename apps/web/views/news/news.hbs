@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+</head>
+<body>
+
+<section class="container mt-5">
+    <h2 class="text-center mb-4">{{title}}</h2>
+    <div class="row">
+        {{#each news}}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="{{imageUrl}}" class="card-img-top" alt="News Image">
+                    <div class="card-body">
+                        <a href="{{link}}" target="_blank" class="text-decoration-none">
+                            <h5>{{title}}</h5>
+                        </a>
+                        <p>{{description}}</p>
+                        <small class="text-muted">Published: {{pubDate}}</small>
+                    </div>
+                </div>
+            </div>
+        {{/each}}
+    </div>
+</section>
+
+</body>
+</html>

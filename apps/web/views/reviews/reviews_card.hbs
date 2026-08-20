@@ -1,0 +1,20 @@
+<div class="review-list">
+    {{#each reviews}}
+        <article class="review-item">
+            <div class="review-item__meta">
+                <span>{{#if top_critic}}Top critic{{else}}Review{{/if}}</span>
+                <time datetime="{{review_date}}">{{#date_formatter review_date}}{{/date_formatter}}</time>
+            </div>
+            <div class="review-item__body">
+                <p class="review-quote">“{{review_content}}”</p>
+                <div class="review-byline">
+                    <strong>{{critic_name}}</strong>
+                    <span>{{publisher_name}}</span>
+                </div>
+            </div>
+            <a class="review-film" href="/movies/name?partial={{movie_title}}&only_data=false">
+                {{movie_title}} <span aria-hidden="true">↗</span>
+            </a>
+        </article>
+    {{/each}}
+</div>

@@ -1,0 +1,25 @@
+
+<table class="table table-striped table-hover table-condensed table-bordered table-responsive" id="movie_table">
+    <tr >
+        <th scope="col" hidden>Id</th>
+        <th scope="col">Name</th>
+        <th scope="col">Date</th>
+        <th scope="col">Tagline</th>
+        <th scope="col">Description</th>
+        <th scope="col">Minutes</th>
+        <th scope="col">Rating</th>
+        <th scope="col" hidden>Poster</th>
+    </tr>
+    {{#each movies}}
+        <tr>
+            <th scope="row" hidden>{{id}}</th>
+            <td><a href="/movies/id?id={{id}}">{{name}}</a></td>
+            <td>{{date}}</td>
+            <td>{{tagline}}</td>
+            <td>{{description}}</td>
+            <td>{{minute}}</td>
+            <td>{{rating}}</td>
+            <td hidden><a href="{{poster}}" >Poster Link</a></td>
+        </tr>
+    {{/each}}
+</table>

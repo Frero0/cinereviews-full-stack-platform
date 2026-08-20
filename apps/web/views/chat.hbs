@@ -1,0 +1,35 @@
+<div class="container mt-5" data-chat-room="{{roomName}}">
+    <h2>Welcome to the Chat Room</h2>
+    <p><strong>Topic:</strong> {{topic}} {{#if movieTitle}}- Movie: {{movieTitle}}{{/if}}</p>
+
+    <!-- Form di ingresso -->
+    <div id="initial_form" style="display: block;">
+        <h3>Join the Room</h3>
+        <form onsubmit="return false;">
+            <div class="mb-3">
+                <label for="name" class="form-label">Your Name:</label>
+                <input type="text" id="name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="roomNo" class="form-label">Room ID:</label>
+                <input type="text" id="roomNo" class="form-control" value="{{roomName}}" readonly>
+            </div>
+            <button class="btn btn-primary" onclick="connectToRoom()">Connect</button>
+        </form>
+    </div>
+
+    <!-- Interfaccia chat -->
+    <div id="chat_interface" style="display: none;">
+        <div class="mb-3">
+            <p><strong id="who_you_are"></strong>, you are in room: <span id="in_room"></span></p>
+        </div>
+        <div id="history" class="border p-3 mb-3" style="height: 300px; overflow-y: scroll; background-color: #f8f9fa;"></div>
+        <div class="input-group">
+            <input id="chat_input" type="text" class="form-control" placeholder="Type a message..." autocomplete="off">
+            <button class="btn btn-success" onclick="sendChatText()">Send</button>
+        </div>
+    </div>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/public/javascripts/chat.js"></script>
+<script>init(document.querySelector('[data-chat-room]').dataset.chatRoom);</script>

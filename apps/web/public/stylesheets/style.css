@@ -1,0 +1,841 @@
+#movie-background{
+    background-color: dimgrey;
+    min-width: 100%;
+}
+
+#movie-container{
+    position: relative;
+    height: 40vh;
+}
+
+#movie-poster img{
+    height: 100%;
+    margin: 0 auto;
+    display: flex;
+    object-fit: contain;
+}
+
+#movie-caption div{
+    margin-top: 10%;
+    text-align: center;
+    margin-left: 3%;
+}
+
+#movie-releases{
+    background-color: white;
+    height: 40vh;
+    overflow-y: scroll;
+}
+
+#movie-details{
+    background-color: white;
+    height: 40vh;
+    overflow-y: scroll;
+}
+
+#movie-actors{
+    position: relative;
+
+    max-height: 100vh;
+    overflow-y: scroll;
+}
+
+#actor-card{
+
+    margin-left: 2%;
+    margin-right: 2%;
+    margin-top: 2%;
+}
+
+#actor{
+    background-color: dimgrey;
+    color: white;
+    display: flex;
+}
+
+#actor-image-container img{
+    height: 100vh;
+    max-width: 30vw;
+    aspect-ratio: 1;
+    margin-left: 0;
+    object-fit: cover;
+}
+
+#actor-caption-container{
+    margin-top: 10%;
+    text-align: left;
+    margin-left: 5%;
+    margin-right: 5%;
+}
+
+#carousel-section {
+    background-color: #222;
+    padding: 20px;
+}
+
+#popular-movies .card {
+    transition: transform 0.2s;
+}
+
+#popular-movies .card:hover {
+    transform: scale(1.05);
+}
+
+#latest-reviews ul {
+    background-color: #333;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+#movie-reviews {
+    position: relative;
+    max-height: 100vh;
+    overflow-y: scroll;
+}
+
+#review-card{
+    max-width: 40%;
+    margin-top: 2%;
+    margin-bottom: 2%;
+}
+
+#review-card svg{
+    color: gold;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+footer {
+    background-color: #343a40;
+    color: white;
+    text-align: center;
+    padding: 5px 0;
+    width: 100%;
+}
+
+/* Stili generali */
+h2 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Sezione "Prossime Uscite" */
+#upcoming-movies .card {
+    transition: transform 0.3s;
+}
+
+#upcoming-movies .card:hover {
+    transform: scale(1.05);
+}
+
+/* Sezione "Top Rated Movies" */
+#top-rated-movies .card {
+    border: 1px solid #ddd;
+    transition: transform 0.3s;
+}
+
+#top-rated-movies .card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Sezione "Ultime Notizie" */
+#latest-news .list-group-item {
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+    margin-bottom: 10px;
+}
+
+#latest-news .list-group-item:hover {
+    background-color: #e9ecef;
+}
+
+/* Sezione "Attori Popolari" */
+#popular-actors .card {
+    transition: transform 0.3s;
+}
+
+#popular-actors .card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Sezione "Unisciti alla Community" */
+#join-community {
+    background-color: #f8f9fa;
+    padding: 40px;
+    border-radius: 8px;
+}
+
+#join-community h2 {
+    color: #007bff;
+}
+
+#join-community .btn {
+    margin-top: 20px;
+}
+
+
+.navbar .form-control {
+    width: 300px;
+    max-width: 100%;
+}
+
+#movie-results .card, #actor-results .card {
+    transition: transform 0.3s;
+}
+
+#movie-results .card:hover, #actor-results .card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Tendina dei suggerimenti */
+#suggestions {
+    position: absolute;
+    top: calc(100% + 5px); /* Posiziona sotto la barra di ricerca */
+    left: 0; /* Allinea a sinistra rispetto al contenitore */
+    width: 100%; /* Adatta la larghezza al contenitore (barra di ricerca) */
+    z-index: 1000;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    max-height: 300px; /* Limita l'altezza */
+    overflow-y: auto; /* Aggiungi lo scroll se necessario */
+    display: none; /* Nascondi per default */
+}
+
+#suggestions:not(:empty) {
+    display: block; /* Mostra solo se ci sono risultati */
+}
+
+/* Link dei suggerimenti */
+#suggestions a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+#suggestions a:hover {
+    background-color: #f1f1f1;
+}
+
+/* Filtro per entità */
+.filter-container {
+    display: flex;
+    justify-content: space-around;
+    padding: 5px 10px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #ddd;
+    visibility: hidden; /* I filtri sono invisibili per default */
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+#suggestions:not(:empty) .filter-container {
+    visibility: visible; /* Mostra i filtri quando ci sono risultati */
+    opacity: 1;
+}
+
+.filter-btn {
+    padding: 3px 6px;
+    font-size: 12px;
+    background: #007bff; /* Colore blu acceso */
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.filter-btn:hover {
+    background: #0056b3; /* Blu più scuro al passaggio del mouse */
+}
+
+.text-danger {
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+/* Tendina dei suggerimenti per Channels */
+.list-group-item {
+    cursor: pointer;
+}
+
+.list-group-item:hover {
+    background-color: #f1f1f1;
+    color: black;
+}
+
+/* Suggerimenti per Channels */
+#movieSuggestions, #actorSuggestions {
+    max-height: 200px;
+    overflow-y: auto;
+    display: none; /* Nascondi per default */
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    position: absolute; /* Necessario per posizionamento */
+    z-index: 1000;
+    width: 100%; /* Per allineamento con l'input */
+}
+
+#HomepageCarousel .carousel-item img {
+    max-height: 400px; /* Altezza massima delle immagini */
+    object-fit: contain; /* Mostra l'immagine intera senza ritagliarla */
+    width: auto; /* Mantiene la proporzione originale */
+    margin: 0 auto; /* Centra l'immagine */
+}
+
+#HomepageCarousel .carousel-caption {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+#UpcomingMoviesCarousel .carousel-item img {
+    max-height: 400px; /* Altezza massima delle immagini */
+    object-fit: contain; /* Mostra l'immagine completa senza ritagliarla */
+    width: auto; /* Mantiene la proporzione originale */
+    margin: 0 auto; /* Centra l'immagine */
+    border-radius: 10px; /* Bordi arrotondati */
+}
+
+/* Carousel Caption */
+#UpcomingMoviesCarousel .carousel-caption {
+    background: rgba(0, 0, 0, 0.7); /* Sfondo semitrasparente */
+    border-radius: 10px;
+    padding: 20px;
+    color: white;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7); /* Aggiunge profondità al testo */
+}
+
+/* Carousel Navigation Buttons */
+#UpcomingMoviesCarousel .carousel-control-prev-icon,
+#UpcomingMoviesCarousel .carousel-control-next-icon {
+    filter: invert(1); /* Cambia il colore delle icone in bianco */
+    width: 50px;
+    height: 50px;
+}
+
+#UpcomingMoviesCarousel .carousel-indicators button {
+    background-color: #fff; /* Cambia il colore del pulsante attivo */
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+#UpcomingMoviesCarousel .carousel-indicators .active {
+    background-color: #007bff; /* Colore dinamico per il pulsante attivo */
+}
+
+
+.custom-card {
+    margin-bottom: 20px;
+    border-radius: 8px;
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+.custom-card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card-header {
+    cursor: pointer;
+    background-color: #f8f9fa;
+    border: none;
+    padding: 10px 15px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.card-body {
+    background-color: #ffffff;
+    padding: 15px;
+}
+
+.card-body a {
+    text-decoration: none;
+    color: #007bff;
+}
+
+.card-body a:hover {
+    text-decoration: underline;
+}
+
+/*css per le tabelle di statistics*/
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    padding: 10px;
+    text-align: center;
+}
+
+table th {
+    background-color: #343a40;
+    color: white;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+table tbody tr:hover {
+    background-color: #dcdcdc;
+    cursor: pointer;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+
+.filters-section {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.filters-section .form-group {
+    margin-bottom: 0;
+}
+
+.filters-section .btn {
+    margin-left: 1rem;
+}
+
+
+.remove-filter {
+    display: inline-block;
+    background-color: transparent;
+    color: #dc3545;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 5px 10px;
+    border: 2px solid #dc3545;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.remove-filter:hover {
+    transform: scale(1.1);
+}
+
+#error-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-top: 40px;
+    min-height: 50vh;
+}
+
+.error-red {
+    color: red;
+}
+
+.error-code {
+    font-size: 3rem;
+    color: #666;
+    margin: 10px 0;
+}
+
+.btn-home {
+    background-color: #007bff;
+    color: #fff;
+    padding: 10px 16px;
+    text-decoration: none;
+    font-size: 16px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 15px;
+}
+
+.btn-home:hover {
+    background-color: #0056b3;
+}
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 0.9em;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    z-index: 1000;
+}
+
+.back-to-top:hover {
+    background-color: #0056b3; /* Colore più scuro al passaggio del mouse */
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
+}
+
+.popular-actors-section {
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.popular-actors-section h2 {
+    color: #343a40;
+}
+
+#actorCard {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+#actorCard:hover {
+    transform: scale(1.05);
+}
+#actorName a {
+    color: #007bff;
+    transition: color 0.3s ease;
+}
+
+#actorName a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+.scrollable {
+    max-height: 400px; /* Limita l'altezza del contenitore */
+    overflow-y: auto; /* Abilita lo scorrimento verticale */
+    border: 2px solid #f6f6f6; /* Bordo blu */
+    padding: 15px;
+    background-color: #ffffff; /* Colore di sfondo bianco */
+    border-radius: 10px; /* Angoli arrotondati */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Aggiunge un'ombra leggera */
+}
+
+.scrollable .list-group-item {
+    border-left: 4px solid #007bff; /* Bordo colorato per ogni notizia */
+    margin-bottom: 10px; /* Spazio tra gli elementi */
+    padding: 15px;
+    background-color: #f8f9fa; /* Sfondo leggermente grigio */
+    border-radius: 5px; /* Angoli arrotondati */
+    transition: transform 0.2s, background-color 0.2s; /* Effetto hover */
+}
+
+.scrollable .list-group-item:hover {
+    transform: translateY(-3px); /* Solleva leggermente l'elemento */
+    background-color: #e9ecef; /* Cambia colore di sfondo */
+}
+
+.scrollable h5 {
+    color: #007bff; /* Colore del titolo */
+    font-weight: bold;
+}
+
+.scrollable p {
+    color: #555; /* Colore del testo della descrizione */
+    margin-top: 5px;
+}
+
+.scrollable small {
+    color: #999; /* Colore della data */
+}
+
+.btn-primary {
+    background-color: #007bff; /* Colore blu primario */
+    border-color: #0056b3; /* Colore del bordo */
+    padding: 10px 20px; /* Spaziatura interna */
+    border-radius: 5px; /* Angoli arrotondati */
+    font-size: 1.2rem; /* Dimensione del testo */
+    transition: background-color 0.3s, transform 0.2s; /* Effetti al passaggio del mouse */
+}
+
+.btn-primary:hover {
+    background-color: #0056b3; /* Colore più scuro al passaggio del mouse */
+    transform: translateY(-2px); /* Solleva leggermente il bottone */
+    text-decoration: none; /* Rimuove la sottolineatura */
+}
+
+/* Corpo della pagina */
+body {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #444;
+    background-color: #ffffff; /* Sfondo chiaro */
+    margin: 0;
+    padding: 0;
+}
+
+/* Titoli */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    color: #131313;
+    margin-bottom: 20px;
+}
+
+/* Link */
+a {
+    color: #007bff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+/* Pulsanti */
+.btn {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    padding: 10px 20px;
+    color: #050505;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+/* Tabelle */
+.table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 20px;
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Ombra per un effetto più moderno */
+}
+
+.table th {
+    background-color: #007bff;
+    color: #fff;
+    padding: 10px;
+    text-align: left;
+}
+
+.table td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Intestazione e piè di pagina */
+header, footer {
+    background: linear-gradient(90deg, #2a2a2a, #131313);
+    color: #fff;
+    padding: 7px;
+    text-align: center;
+}
+
+
+footer a {
+    color: #fff;
+    text-decoration: underline;
+}
+
+h1:hover, h2:hover, h3:hover {
+    color: #007bff;
+    /*transform: scale(1.02);*/
+    transition: all 0.3s ease;
+}
+
+/* Navbar links */
+.navbar .nav-link {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: 0.90rem;
+    margin-right: 10px;
+    transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #ffdd57; /* Cambia colore al passaggio del mouse */
+}
+
+/* Brand styling */
+.navbar-brand {
+    font-size: 1.8rem;
+    color: #fff !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Search input */
+#search-input {
+    background-color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    padding: 10px;
+}
+
+/* Search button */
+#search-form .btn {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+}
+
+#search-form .btn:hover {
+    background-color: #ffc107; /* Cambia colore al passaggio del mouse */
+    color: #000;
+}
+
+/* Suggestions dropdown */
+#suggestions {
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: #fff;
+    border: 1px solid #ccc;
+}
+
+.navbar .nav-link.active {
+    font-weight: 600;
+    color: #ffdd57;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%28255, 255, 255, 0.7%29' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+/* Stile per le card */
+#actor-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin: 0 auto; /* Centrare le card */
+}
+
+#actor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+.card {
+    padding: 10px; /* Margine interno per la card */
+    margin: 0 auto; /* Centrare le card */
+}
+
+.card-title {
+    font-weight: bold;
+    font-size: 1rem; /* Ridimensiona il titolo */
+    color: #333;
+}
+
+/* Stile per l'immagine */
+.card-img-top {
+    border-radius: 15px 15px 0 0;
+    object-fit: contain; /* Mostra l'intera immagine senza tagliarla */
+    height: 160px; /* Altezza leggermente ridotta */
+}
+
+/* Layout responsive */
+@media (max-width: 992px) {
+    .card {
+        max-width: 45%; /* 2 card per riga su schermi medi */
+    }
+}
+
+@media (max-width: 768px) {
+    .card {
+        max-width: 100%; /* Card a tutta larghezza per schermi piccoli */
+    }
+}
+
+/* Stile per le card dei film */
+#movie-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin: 0 auto; /* Centrare le card */
+}
+
+#movie-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+    font-weight: bold;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.card-text {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/* Stile per il poster */
+.card-img-top {
+    border-radius: 15px 15px 0 0;
+    object-fit: cover; /* Mostra il poster ritagliato correttamente */
+    height: 250px;
+    width: 100%;
+}
+
+/* Layout responsive */
+@media (max-width: 768px) {
+    .card {
+        max-width: 100%; /* Card a tutta larghezza per schermi piccoli */
+    }
+}
+
+/* Tabella film */
+#movie_table {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#movie_table th, #movie_table td {
+    vertical-align: middle;
+}
+
+#movie_table th {
+    background-color: #343a40;
+    color: #fff;
+}
+
+#movie_table td a {
+    font-weight: bold;
+    color: #007bff;
+}
+
+#movie_table td a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+.text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

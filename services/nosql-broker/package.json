@@ -1,0 +1,18 @@
+{
+  "name": "iumtweb-nosqlbroker",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node ./bin/www",
+    "test": "node --test test/*.test.js",
+    "check": "node --check app.js && node --check routes/*.js && node --check database/*.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "debug": "~2.6.9",
+    "express": "^4.22.2",
+    "mongodb": "^7.5.0",
+    "morgan": "^1.11.0",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta name="description" content="CineReviews — explore films, critics, awards and the people behind the screen.">
+    <link rel="icon" href="/public/images/favicon.svg" type="image/svg+xml">
+    <title>{{#if title}}{{title}} — {{/if}}CineReviews</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/public/stylesheets/style.css">
+    <link rel="stylesheet" href="/public/stylesheets/modern.css">
+    <script src="/vendor/chart.js/chart.umd.js" defer></script>
+    <script src="/vendor/axios/axios.min.js" defer></script>
+    <script src="/vendor/handlebars/handlebars.min.js" defer></script>
+</head>
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    {{> header}}
+    <main id="main-content">{{{body}}}</main>
+    {{> footer}}
+    <a href="#top" class="back-to-top" aria-label="Back to top"><span aria-hidden="true">↑</span></a>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/public/javascripts/utils.js"></script>
+    <script src="/public/javascripts/search.js"></script>
+    <script src="/public/javascripts/popularMovies.js"></script>
+    <script src="/public/javascripts/popularCountries.js"></script>
+    <script src="/public/javascripts/popularGenres.js"></script>
+    <script src="/public/javascripts/popularActors.js"></script>
+    <script src="/public/javascripts/latestNews.js"></script>
+    <script src="/public/javascripts/nominationsChart.js"></script>
+    <script src="/public/javascripts/top_critics_chart.js"></script>
+    <script src="/public/javascripts/top_reviewed_movies_chart.js"></script>
+    <script src="/public/javascripts/app-ui.js"></script>
+</body>
+</html>

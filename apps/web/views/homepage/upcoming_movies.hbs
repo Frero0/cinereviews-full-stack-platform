@@ -1,0 +1,15 @@
+<div class="section-heading">
+    <div><p class="eyebrow">Coming into view</p><h2>Next on screen.</h2></div>
+    <a class="text-link" href="/upcoming-movies">View all releases <span aria-hidden="true">↗</span></a>
+</div>
+<div class="poster-rail">
+    {{#each upcoming_movies}}
+        <a class="poster-tile" href="/movies/id?id={{id}}">
+            <div class="poster-tile__image">
+                <img src="{{poster}}" alt="Poster for {{name}}" loading="lazy" onerror="this.onerror=null;this.src='/public/images/default_movie.png'">
+                <span class="poster-tile__rating">{{rating}}</span>
+            </div>
+            <div class="poster-tile__copy"><h3>{{name}}</h3><p>{{date}}</p></div>
+        </a>
+    {{/each}}
+</div>

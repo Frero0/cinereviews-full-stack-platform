@@ -1,0 +1,15 @@
+<!-- views/partials/latest_reviews.hbs -->
+<div class="latest-reviews">
+    <h2 class="text-center">Latest Reviews</h2>
+    <ul>
+        {{#each reviews}}
+            <li>
+                <h3>{{this.movie_title}}</h3>
+                <p><strong>Critico:</strong> {{this.critic_name}}</p>
+                <p><strong>Valutazione:</strong> {{this.rating}}</p>
+                <p><strong>Commento:</strong> {{this.comment}}</p>
+                <hr>
+            </li>
+        {{/each}}
+    </ul>
+</div>

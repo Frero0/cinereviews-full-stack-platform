@@ -1,0 +1,31 @@
+<header class="site-header">
+    <nav class="navbar navbar-expand-xl" aria-label="Primary navigation">
+        <div class="container-fluid site-nav">
+            <a class="navbar-brand" href="/" aria-label="CineReviews home">
+                <span class="brand-mark" aria-hidden="true"></span>
+                CineReviews<span class="brand-dot">.</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span></span><span></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="/movies">Movies</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/actors">People</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/reviews/latest">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/oscars">Awards</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/statistics">Insights</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/news">Journal</a></li>
+                </ul>
+                <form class="site-search" id="search-form" role="search" onsubmit="performSearch(event)">
+                    <label class="visually-hidden" for="search-input">Search films and actors</label>
+                    <input type="search" id="search-input" name="query" placeholder="Search" autocomplete="off" required>
+                    <button type="submit" aria-label="Submit search">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+                    </button>
+                    <div id="suggestions" class="search-suggestions" aria-live="polite"></div>
+                </form>
+            </div>
+        </div>
+    </nav>
+</header>

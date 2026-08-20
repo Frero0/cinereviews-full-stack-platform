@@ -1,0 +1,40 @@
+{{#if isDemo}}
+<div class="demo-notice" role="status">
+    <span>Preview mode</span> Live database services are offline, so curated sample content is shown.
+</div>
+{{/if}}
+
+<section class="home-hero">
+    <div class="home-hero__media" aria-hidden="true"></div>
+    <div class="home-hero__scrim" aria-hidden="true"></div>
+    <div class="home-hero__content">
+        <p class="eyebrow hero-reveal">Independent film discovery</p>
+        <h1 class="hero-reveal">Find the film<br>you’ll talk about<br><em>tomorrow.</em></h1>
+        <p class="home-hero__copy hero-reveal">Reviews, people, awards and data — one considered place for stories worth watching.</p>
+        <div class="home-hero__actions hero-reveal">
+            <a class="button button--primary" href="/movies">Explore films <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#latest-reviews">Read the latest reviews <span aria-hidden="true">↓</span></a>
+        </div>
+    </div>
+    <div class="home-hero__featured hero-reveal">
+        <span>Now in focus</span>
+        <a href="/movies/id?id={{featuredMovie.id}}">{{featuredMovie.name}}</a>
+        <small>{{featuredMovie.date}} · {{featuredMovie.rating}} / 5</small>
+    </div>
+    <span class="home-hero__index" aria-hidden="true">01</span>
+</section>
+
+<section class="editorial-section reveal" id="popular-movies">{{> popular_movies}}</section>
+
+<section class="editorial-section editorial-section--ink reveal" id="latest-reviews">
+    <div class="section-heading section-heading--light">
+        <div><p class="eyebrow">From the critics</p><h2>Reviews worth reading.</h2></div>
+        <a class="text-link" href="/reviews/latest">All reviews <span aria-hidden="true">↗</span></a>
+    </div>
+    <div id="movie-reviews">{{> reviews_card}}</div>
+</section>
+
+<section class="editorial-section reveal" id="upcoming-movies">{{> upcoming_movies}}</section>
+<section class="editorial-section reveal" id="latest-news">{{> latest_news}}</section>
+<section class="editorial-section reveal" id="popular-actors">{{> popular_actors}}</section>
+<section class="community-band reveal" id="join-community">{{> join_community}}</section>
